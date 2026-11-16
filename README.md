@@ -26,19 +26,15 @@ src="https://media.giphy.com/media/TEnXkcsHrP4YedChhA/giphy.gif" />
 
 - 📫 How to reach me **dulajhashmika075@gmail.com**
   
----
-
 <br>
 
-
----
  
 ## 🛠️ Tech Stack
  
 <p align="center">
   <img src="https://skillicons.dev/icons?i=c,cpp,cs,python,java,dart,flutter,html,css,tailwind,js,react,php,spring,nodejs,express,prisma,mongodb,mysql,arduino,docker,electron,figma,git,github,vercel&perline=9" alt="Tech stack">
 </p>
----
+
 
 ## 📊 My Statistics
  
@@ -52,6 +48,5 @@ src="https://media.giphy.com/media/TEnXkcsHrP4YedChhA/giphy.gif" />
 <p align="center">
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=DH-0216&theme=react-dark&hide_border=true" alt="Activity graph">
 </p>
----
- 
+
 <p align="center">⭐ Thanks for visiting! Feel free to explore my repositories.</p>
