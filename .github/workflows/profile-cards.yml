@@ -20,14 +20,14 @@ jobs:
       - uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=080608&title_color=F5F2F1&text_color=E6E1E0&icon_color=F20D3A
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=080608&title_color=F5F2F1&text_color=E6E1E0&icon_color=F20D3A&line_height=20
           path: generated/stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&hide_border=true&bg_color=080608&title_color=F5F2F1&text_color=E6E1E0
+          options: username=${{ github.repository_owner }}&layout=compact&card_width=467&hide_border=true&bg_color=080608&title_color=F5F2F1&text_color=E6E1E0
           path: generated/languages.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
