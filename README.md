@@ -47,7 +47,7 @@
 </p>
 
 <p align="center">
-  <img src="./generated/streak.svg" alt="Streak" width="100%" />
+  <img src="./generated/streak.svg" alt="Streak" width="55%" />
 </p>
 
 <p align="center">

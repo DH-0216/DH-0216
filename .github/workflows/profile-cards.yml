@@ -36,14 +36,29 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: generated/snake.svg?palette=github-dark
 
-      # Hosted services; on failure the previous file is kept.
-      - name: Fetch streak, activity and trophies
+      - uses: ryo-ma/github-profile-trophy@v1.0
+        with:
+          username: ${{ github.repository_owner }}
+          output_path: generated/trophies.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          theme: darkhub
+
+      # The hosted activity-graph instance is gone (402), so run its server here for one request.
+      - name: Generate activity graph
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          u=${{ github.repository_owner }}
-          fetch() { curl -fsSL --max-time 60 "$2" -o "$1.tmp" && mv "$1.tmp" "$1" || { echo "::warning::failed $1"; rm -f "$1.tmp"; }; }
-          fetch generated/streak.svg "https://streak-stats.demolab.com/?user=$u&hide_border=true&background=080608&ring=F20D3A&fire=F20D3A&currStreakNum=F5F2F1&currStreakLabel=E6E1E0&sideNums=F5F2F1&sideLabels=8A8486&dates=8A8486&stroke=2A1016"
-          fetch generated/activity.svg "https://github-readme-activity-graph.vercel.app/graph?username=$u&bg_color=080608&color=8A8486&title_color=F5F2F1&line=E6E1E0&point=F20D3A&area=true&area_color=3A3538&hide_border=true"
-          fetch generated/trophies.svg "https://github-profile-trophy.vercel.app/?username=$u&theme=darkhub&no-frame=true&no-bg=true&margin-w=8&column=-1"
+          git clone --depth 1 https://github.com/Ashutosh00710/github-readme-activity-graph /tmp/ag
+          cd /tmp/ag && npm ci --silent && npm run build --silent
+          (node dist/main.js &) ; sleep 5
+          curl -fsSL --max-time 60 -o "$GITHUB_WORKSPACE/generated/activity.svg" \
+            "http://localhost:5100/graph?username=${{ github.repository_owner }}&bg_color=080608&color=8A8486&title_color=F5F2F1&line=E6E1E0&point=F20D3A&area=true&area_color=3A3538&hide_border=true"
+
+      # Hosted service; on failure the previous file is kept.
+      - name: Fetch streak
+        run: |
+          curl -fsSL --max-time 60 -o generated/streak.svg.tmp "https://streak-stats.demolab.com/?user=${{ github.repository_owner }}&hide_border=true&background=080608&ring=F20D3A&fire=F20D3A&currStreakNum=F5F2F1&currStreakLabel=E6E1E0&sideNums=F5F2F1&sideLabels=8A8486&dates=8A8486&stroke=2A1016" \
+            && mv generated/streak.svg.tmp generated/streak.svg || { echo "::warning::streak fetch failed"; rm -f generated/streak.svg.tmp; }
 
       - name: Commit
         run: |
