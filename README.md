@@ -6,7 +6,7 @@
 <!-- ===== TYPING ===== -->
 <p align="center">
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1000&color=E6E1E0&center=true&vCenter=true&width=620&lines=Hey%2C+I'm+Dulaj+%F0%9F%91%8B;I+build+full-stack+apps+with+React+%2B+Node;Currently+building+ByteLens+%F0%9F%96%A5%EF%B8%8F;Learning+machine+learning+%F0%9F%A4%96" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1000&color=E6E1E0&center=true&vCenter=true&width=620&lines=Hey%2C+I%27m+Dulaj+%F0%9F%91%8B;Final-year+Software+Engineering+undergrad+%F0%9F%8E%93;Full-stack+dev+%C2%B7+React+%C2%B7+Next.js+%C2%B7+Node.js;Web%2C+desktop+and+mobile+apps+%F0%9F%92%BB%F0%9F%93%B1;Exploring+AI+integration+%F0%9F%A4%96" alt="Typing SVG" />
   </a>
 </p>
 
@@ -25,8 +25,10 @@
 
 ### 👨‍💻 About Me
 
-- 🎓 IT undergraduate at **CINEC**, Sri Lanka
-- 🌱 Learning **machine learning** and how to use it in real apps
+- 🎓 Final-year **BSc (Hons) Software Engineering** undergraduate at **CINEC Campus**, Sri Lanka
+- 💻 Full-stack developer building **web, desktop and mobile** apps, from design through testing and deployment
+- ⚙️ Backend with **Node.js, Express, Spring Boot and FastAPI**, frontend with **React and Next.js**
+- 🤖 Exploring **AI integration** and AI-assisted workflows
 - 💬 Ask me about **TypeScript, React, Next.js, Node.js, MongoDB and Docker**
 - 🤝 Open to **internships, freelance work and collaborations**
 - 📫 Reach me at **dulajhashmika075@gmail.com**
