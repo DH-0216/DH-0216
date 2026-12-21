@@ -1,0 +1,54 @@
+name: Generate profile cards
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/profile-cards.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=080608&title_color=F5F2F1&text_color=E6E1E0&icon_color=F20D3A
+          path: generated/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&hide_border=true&bg_color=080608&title_color=F5F2F1&text_color=E6E1E0
+          path: generated/languages.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: generated/snake.svg?palette=github-dark
+
+      # Hosted services; on failure the previous file is kept.
+      - name: Fetch streak, activity and trophies
+        run: |
+          u=${{ github.repository_owner }}
+          fetch() { curl -fsSL --max-time 60 "$2" -o "$1.tmp" && mv "$1.tmp" "$1" || { echo "::warning::failed $1"; rm -f "$1.tmp"; }; }
+          fetch generated/streak.svg "https://streak-stats.demolab.com/?user=$u&hide_border=true&background=080608&ring=F20D3A&fire=F20D3A&currStreakNum=F5F2F1&currStreakLabel=E6E1E0&sideNums=F5F2F1&sideLabels=8A8486&dates=8A8486&stroke=2A1016"
+          fetch generated/activity.svg "https://github-readme-activity-graph.vercel.app/graph?username=$u&bg_color=080608&color=8A8486&title_color=F5F2F1&line=E6E1E0&point=F20D3A&area=true&area_color=3A3538&hide_border=true"
+          fetch generated/trophies.svg "https://github-profile-trophy.vercel.app/?username=$u&theme=darkhub&no-frame=true&no-bg=true&margin-w=8&column=-1"
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generated
+          git diff --cached --quiet || git commit -m "chore: update profile cards"
+          git push
