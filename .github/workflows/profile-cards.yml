@@ -43,7 +43,6 @@ jobs:
           username: ${{ github.repository_owner }}
           output_path: generated/trophies.svg
           token: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
-          theme: darkhub
 
       # The hosted activity-graph instance is gone (402), so run its server here for one request.
       - name: Generate activity graph
@@ -63,10 +62,26 @@ jobs:
           curl -fsSL --max-time 60 -o generated/streak.svg.tmp "https://streak-stats.demolab.com/?user=${{ github.repository_owner }}&hide_border=true&background=080608&ring=F20D3A&fire=F20D3A&currStreakNum=F5F2F1&currStreakLabel=E6E1E0&sideNums=F5F2F1&sideLabels=8A8486&dates=8A8486&stroke=2A1016" \
             && mv generated/streak.svg.tmp generated/streak.svg || { echo "::warning::streak fetch failed"; rm -f generated/streak.svg.tmp; }
 
+      # Show the Trophies section in the README only once a trophy image exists.
+      - name: Toggle trophies section
+        run: |
+          python3 - <<'PY'
+          import re
+          block = ""
+          try:
+              open("generated/trophies.svg").close()
+              block = '---\n\n### 🏆 Trophies\n\n<p align="center">\n  <img src="./generated/trophies.svg" alt="Trophies" width="100%" />\n</p>\n\n'
+          except FileNotFoundError:
+              pass
+          s = open("README.md", encoding="utf-8").read()
+          s = re.sub(r"(<!-- TROPHIES:START -->\n).*?(<!-- TROPHIES:END -->)", lambda m: m[1] + block + m[2], s, flags=re.S)
+          open("README.md", "w", encoding="utf-8").write(s)
+          PY
+
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated
+          git add generated README.md
           git diff --cached --quiet || git commit -m "chore: update profile cards"
           git push

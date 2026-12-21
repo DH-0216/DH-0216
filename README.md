@@ -18,6 +18,9 @@
   <img src="https://komarev.com/ghpvc/?username=DH-0216&style=for-the-badge&color=555055&label=PROFILE+VIEWS" alt="Profile views" />
 </p>
 
+<!-- TROPHIES:START -->
+<!-- TROPHIES:END -->
+
 ---
 
 ### 👨‍💻 About Me
@@ -52,14 +55,6 @@
 
 <p align="center">
   <img src="./generated/activity.svg" alt="Activity graph" width="100%" />
-</p>
-
----
-
-### 🏆 Trophies
-
-<p align="center">
-  <img src="./generated/trophies.svg" alt="Trophies" width="100%" />
 </p>
 
 ---
