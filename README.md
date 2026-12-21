@@ -26,9 +26,8 @@
 ### 👨‍💻 About Me
 
 - 🎓 IT undergraduate at **CINEC**, Sri Lanka
-- 🔭 Currently building **ByteLens**, a Windows tool for disk and network usage
 - 🌱 Learning **machine learning** and how to use it in real apps
-- 💬 Ask me about **React, Node.js, Prisma and MongoDB**
+- 💬 Ask me about **TypeScript, React, Next.js, Node.js, MongoDB and Docker**
 - 🤝 Open to **internships, freelance work and collaborations**
 - 📫 Reach me at **dulajhashmika075@gmail.com**
 
