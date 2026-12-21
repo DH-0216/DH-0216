@@ -42,16 +42,24 @@
 ### 📊 GitHub Stats
 
 <p align="center">
-  <img src="./profile-summary-card-output/dark/3-stats.svg" alt="GitHub stats" width="49%" />
-  <img src="./profile-summary-card-output/dark/2-most-commit-language.svg" alt="Top languages" width="49%" />
+  <img src="./generated/stats.svg" alt="GitHub stats" width="49%" />
+  <img src="./generated/languages.svg" alt="Top languages" width="49%" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=DH-0216&hide_border=true&background=080608&ring=F20D3A&fire=F20D3A&currStreakNum=F5F2F1&currStreakLabel=E6E1E0&sideNums=F5F2F1&sideLabels=8A8486&dates=8A8486&stroke=2A1016" alt="GitHub streak" />
+  <img src="./generated/streak.svg" alt="Streak" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=DH-0216&bg_color=080608&color=8A8486&title_color=F5F2F1&line=E6E1E0&point=F20D3A&area=true&area_color=3A3538&hide_border=true" alt="Activity graph" width="100%" />
+  <img src="./generated/activity.svg" alt="Activity graph" width="100%" />
+</p>
+
+---
+
+### 🏆 Trophies
+
+<p align="center">
+  <img src="./generated/trophies.svg" alt="Trophies" width="100%" />
 </p>
 
 ---
@@ -59,7 +67,7 @@
 ### 🐍 Contribution Snake
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/DH-0216/DH-0216/output/snake.svg" alt="Contribution snake" width="100%" />
+  <img src="./generated/snake.svg" alt="Contribution snake" width="100%" />
 </p>
 
 <!-- ===== FOOTER ===== -->
