@@ -59,9 +59,6 @@
 </p>
 
 ---
-
-### 🐍 Contribution Snake
-
 <p align="center">
   <img src="./generated/snake.svg" alt="Contribution snake" width="100%" />
 </p>
